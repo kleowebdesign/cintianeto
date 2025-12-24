@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Místico | Consultas de Cartomancia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --mystic-purple: #2d0b5a;
+            --mystic-gold: #fff307;
+            --mystic-dark: #0f041e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--mystic-dark);
+            color: #e2e8f0;
+        }
+
+        h1, h2, h3, .font-mystic {
+            font-family: 'Cinzel', serif;
+        }
+
+        .glass-card {
+            background: rgba(45, 11, 90, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            border-radius: 1rem;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #fff307 0%, #fff307 50%, #fff307 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fff307 0%, #fff307 100%);
+            color: #0f041e;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--mystic-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Estilo da área de pagamento */
+        #payment-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tarot-card {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tarot-card:hover {
+            transform: rotateY(10deg) rotateX(10deg) scale(1.05);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Barra de Navegação -->
+    <nav class="fixed w-full z-50 glass-card rounded-none border-t-0 border-x-0 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-moon text-mystic-gold text-2xl"></i>
+            <span class="text-2xl font-mystic gold-gradient font-bold tracking-widest">PORTAL MÍSTICO</span>
+        </div>
+        
+        <div class="hidden md:flex space-x-8 items-center">
+            <a href="#home" class="nav-link">Início</a>
+            <a href="#servicos" class="nav-link">Serviços</a>
+            <a href="#" class="nav-link">A Cartomante</a>
+            <button onclick="openPayment()" class="btn-gold px-6 py-2 rounded-full font-semibold flex items-center space-x-2">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <span>Agendar Consulta</span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-mystic-gold text-2xl">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col items-center justify-center pt-20 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-800 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl">
+            <h1 class="text-5xl md:text-7xl mb-6 leading-tight">Desvende os Segredos do seu <span class="gold-gradient">Destino</span></h1>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">Orientação espiritual profunda através da Cartomancia cigana. Encontre clareza para suas dúvidas sobre amor, carreira e espiritualidade.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('servicos')" class="btn-gold px-8 py-4 rounded-lg font-bold text-lg uppercase tracking-wider">Venha ver nas cartas</button>
+                <button onclick="openPayment()" class="bg-transparent border-2 border-mystic-gold text-mystic-gold px-8 py-4 rounded-lg font-bold text-lg hover:bg-mystic-gold hover:text-white transition-all uppercase tracking-wider">Pagar Via Pix</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl mb-4 gold-gradient">Nossas Consultas</h2>
+            <div class="w-24 h-1 bg-mystic-gold mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Serviço 1 -->
+            <div class="glass-card p-8 text-center tarot-card group">
+                <div class="w-20 h-20 bg-mystic-purple rounded-full flex items-center justify-center mx-auto mb-6 border border-mystic-gold group-hover:bg-mystic-gold transition-all">
+                    <i class="fa-solid fa-heart text-3xl text-mystic-gold group-hover:text-mystic-dark"></i>
+                </div>
+                <h3 class="text-2xl mb-4">Cartas do Amor</h3>
+                <p class="text-gray-400 mb-6">Descubra as energias do seu relacionamento ou o que o futuro reserva para o seu coração.</p>
+                <div class="text-mystic-gold font-bold text-2xl mb-4">R$ 80,00</div>
+                <button onclick="openPayment('Tarot do Amor', 80)" class="w-full btn-gold py-2 rounded-md font-semibold">Agendar</button>
+            </div>
+
+            <!-- Serviço 2 -->
+            <div class="glass-card p-8 text-center tarot-card group border-mystic-gold border-2">
+                <div class="w-20 h-20 bg-mystic-purple rounded-full flex items-center justify-center mx-auto mb-6 border border-mystic-gold group-hover:bg-mystic-gold transition-all">
+                    <i class="fa-solid fa-star text-3xl text-mystic-gold group-hover:text-mystic-dark"></i>
+                </div>
+                <h3 class="text-2xl mb-4">Consulta Completa</h3>
+                <p class="text-gray-400 mb-6">Uma jornada profunda por todas as áreas da sua vida: saúde, trabalho, família e espiritual.</p>
+                <div class="text-mystic-gold font-bold text-2xl mb-4">R$ 150,00</div>
+                <button onclick="openPayment('Consulta Completa', 150)" class="w-full btn-gold py-2 rounded-md font-semibold">Agendar</button>
+            </div>
+
+            <!-- Serviço 3 -->
+            <div class="glass-card p-8 text-center tarot-card group">
+                <div class="w-20 h-20 bg-mystic-purple rounded-full flex items-center justify-center mx-auto mb-6 border border-mystic-gold group-hover:bg-mystic-gold transition-all">
+                    <i class="fa-solid fa-coins text-3xl text-mystic-gold group-hover:text-mystic-dark"></i>
+                </div>
+                <h3 class="text-2xl mb-4">Orientação Financeira</h3>
+                <p class="text-gray-400 mb-6">Conselhos ancestrais para desbloquear sua prosperidade e abundância financeira.</p>
+                <div class="text-mystic-gold font-bold text-2xl mb-4">R$ 100,00</div>
+                <button onclick="openPayment('Orientação Financeira', 100)" class="w-full btn-gold py-2 rounded-md font-semibold">Agendar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Pagamento -->
+    <div id="payment-modal">
+        <div class="glass-card w-full max-w-lg p-8 mx-4 relative">
+            <button onclick="closePayment()" class="absolute top-4 right-4 text-2xl hover:text-mystic-gold">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <h2 class="text-3xl font-mystic gold-gradient mb-6 text-center">Pagamento Seguro</h2>
+            
+            <div id="payment-step-1">
+                <p class="text-center text-gray-300 mb-8">Selecione sua forma de pagamento preferida para confirmar o agendamento de: <br><strong id="service-name-modal" class="text-white">Consulta</strong></p>
+                
+                <div class="space-y-4">
+                    <button onclick="showPix()" class="w-full bg-slate-800 border border-mystic-gold p-4 rounded-xl flex items-center justify-between hover:bg-slate-700 transition-all">
+                        <div class="flex items-center space-x-4">
+                            <i class="fa-brands fa-pix text-cyan-400 text-3xl"></i>
+                            <div class="text-left">
+                                <p class="font-bold">PIX</p>
+                                <p class="text-xs text-gray-400">Liberação instantânea</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-mystic-gold"></i>
+                    </button>
+
+                    <button class="w-full bg-slate-800 border border-gray-600 p-4 rounded-xl flex items-center justify-between opacity-60 cursor-not-allowed">
+                        <div class="flex items-center space-x-4">
+                            <i class="fa-solid fa-credit-card text-gray-400 text-3xl"></i>
+                            <div class="text-left">
+                                <p class="font-bold">Cartão de Crédito</p>
+                                <p class="text-xs text-gray-400">Indisponível no momento</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-lock text-gray-500"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tela do PIX -->
+            <div id="pix-container" class="hidden text-center">
+                <div class="bg-white p-4 rounded-lg inline-block mb-6">
+                    <!-- Placeholder de QR Code real (simulado com ícone ou imagem estática) -->
+                    <div class="w-48 h-48 bg-gray-100 flex items-center justify-center border-2 border-dashed border-gray-300">
+                        <i class="fa-solid fa-qrcode text-6xl text-mystic-dark"></i>
+                    </div>
+                </div>
+                <p class="mb-4 text-sm">Escaneie o código acima ou copie a chave abaixo:</p>
+                
+                <div class="bg-mystic-dark border border-mystic-gold p-3 rounded-lg flex items-center justify-between mb-6">
+                    <code id="pix-key" class="text-xs truncate mr-2 text-mystic-gold">00020126580014BR.GOV.BCB.PIX0136suachavepixaqui1234567890</code>
+                    <button onclick="copyPix()" class="text-mystic-gold hover:text-white">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="bg-mystic-purple/30 p-4 rounded-lg mb-6">
+                    <p class="text-sm font-semibold">Valor: <span id="pix-value" class="text-mystic-gold">R$ 0,00</span></p>
+                </div>
+
+                <button onclick="confirmPayment()" class="w-full btn-gold py-3 rounded-lg font-bold">Já realizei o pagamento</button>
+                <button onclick="backToMethods()" class="mt-4 text-gray-400 hover:text-white text-sm">Voltar</button>
+            </div>
+
+            <!-- Sucesso -->
+            <div id="payment-success" class="hidden text-center py-8">
+                <i class="fa-solid fa-circle-check text-6xl text-green-500 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2">Quase lá!</h3>
+                <p class="text-gray-400">Seu pagamento está sendo processado. Em instantes entraremos em contato via WhatsApp para finalizar seu agendamento.</p>
+                <button onclick="closePayment()" class="mt-8 btn-gold px-8 py-2 rounded-lg">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-black py-12 px-6 border-t border-mystic-gold/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-8 md:mb-0 text-center md:text-left">
+                <div class="flex items-center space-x-2 justify-center md:justify-start mb-4">
+                    <i class="fa-solid fa-moon text-mystic-gold text-xl"></i>
+                    <span class="text-xl font-mystic gold-gradient font-bold tracking-widest">PORTAL MÍSTICO</span>
+                </div>
+                <p class="text-gray-500 text-sm">© 2026 Kleo Web Designer</p>
+            </div>
+            
+            <div class="flex space-x-6 text-2xl">
+                <a href="#" class="text-gray-400 hover:text-mystic-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-mystic-gold transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" class="text-gray-400 hover:text-mystic-gold transition-colors"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('payment-modal');
+        const step1 = document.getElementById('payment-step-1');
+        const pixContainer = document.getElementById('pix-container');
+        const successContainer = document.getElementById('payment-success');
+        const serviceNameModal = document.getElementById('service-name-modal');
+        const pixValueDisplay = document.getElementById('pix-value');
+
+        function openPayment(service = "Consulta Personalizada", price = 100) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            serviceNameModal.innerText = service;
+            pixValueDisplay.innerText = `R$ ${price.toFixed(2)}`;
+            backToMethods(); // Resetar para o passo 1
+        }
+
+        function closePayment() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function showPix() {
+            step1.classList.add('hidden');
+            pixContainer.classList.remove('hidden');
+        }
+
+        function backToMethods() {
+            pixContainer.classList.add('hidden');
+            successContainer.classList.add('hidden');
+            step1.classList.remove('hidden');
+        }
+
+        function copyPix() {
+            const key = document.getElementById('pix-key').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = key;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            const btn = document.querySelector('#pix-container button i.fa-copy');
+            btn.classList.replace('fa-regular', 'fa-solid');
+            btn.classList.add('text-green-500');
+            
+            setTimeout(() => {
+                btn.classList.replace('fa-solid', 'fa-regular');
+                btn.classList.remove('text-green-500');
+            }, 2000);
+        }
+
+        function confirmPayment() {
+            pixContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closePayment();
+            }
+        }
+    </script>
+</body>
+</html>
